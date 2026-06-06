@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bismaa ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Main Container */
+        #main-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            z-index: 10;
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #ffe6e6;
+        }
+
+        .btn {
+            background-color: #fff;
+            color: #ff758c;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Secret Letter Container */
+        #secret-letter {
+            display: none;
+            opacity: 0;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 40px rgba(255, 117, 140, 0.5);
+            z-index: 20;
+            transform: scale(0.9);
+            transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
+        }
+
+        /* Scrollbar styling for the letter */
+        #secret-letter::-webkit-scrollbar {
+            width: 8px;
+        }
+        #secret-letter::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .letter-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .poetry-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #fff;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .urdu-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffe6e6;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .signature {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 30px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .sender-name {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: normal;
+            font-style: italic;
+            margin-top: 10px;
+            color: #ffe6e6;
+        }
+
+        /* Cinematic Particles */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatUp 4s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Screen -->
+    <div id="main-container">
+        <h1>Happy Birthday, Bismaa! ❤️</h1>
+        <div class="date-badge">Together since February 3, 2026</div>
+        
+        <p>To the <span class="highlight">most beautiful soul I know</span>,</p>
+        
+        <p>I wanted to do something a little different to celebrate the day the world was blessed with you.</p>
+        
+        <button class="btn" onclick="revealSurprise()">Open Your Gift ✨</button>
+    </div>
+
+    <!-- Hidden Surprise Screen -->
+    <div id="secret-letter">
+        <h2 style="margin-bottom: 20px; font-size: 2rem; text-align: left;">My Dearest Bismaa,</h2>
+        <div class="letter-text" id="typewriter"></div>
+        
+        <div id="poetry-section" style="display: none; opacity: 0;">
+            <div class="poetry-box">
+                <div class="urdu-text">"Teri sadgi vich jo noor hai, oh duniya di kisi vi cheez ch nahi."</div>
+                
+                <div class="urdu-text" style="margin-top: 15px;">"Tu rabb di sab ton sohni neemat hai mere layi. Meri har dua, meri har khushi tere naal judi hai."</div>
+            </div>
+            
+            <div class="signature">
+                Happy Birthday Meri Jaan Bismaa🫂💐🌷
+                <span class="sender-name">— Yours, Waleed ❤️</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // The | symbol is used to create paragraph breaks automatically
+        const message = "Since our journey began, every single day has felt like an absolute blessing.|In a world where people hide behind masks, you are breathtakingly yourself. You never fake a single emotion, and your heart is so purely crafted. Your kindness isn't just a trait; it is a light that makes everyone around you feel warm and safe.|You are entirely natural, inside and out. I look at you and realize how incredibly blessed I am to have the best creature I have ever met right by my side. You are my peace.";
+        
+        let i = 0;
+        const speed = 45; // Typing speed
+
+        function revealSurprise() {
+            const mainBox = document.getElementById('main-container');
+            mainBox.style.opacity = '0';
+            mainBox.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                mainBox.style.display = 'none';
+                
+                const secretBox = document.getElementById('secret-letter');
+                secretBox.style.display = 'block';
+                void secretBox.offsetWidth; 
+                secretBox.style.opacity = '1';
+                secretBox.style.transform = 'scale(1)';
+                
+                startParticles();
+                setTimeout(typeWriter, 1000);
+            }, 1000);
+        }
+
+        function typeWriter() {
+            if (i < message.length) {
+                let char = message.charAt(i);
+                
+                // Convert the | symbol into double line breaks for paragraphs
+                if (char === '|') {
+                    document.getElementById("typewriter").innerHTML += '<br><br>';
+                } else {
+                    document.getElementById("typewriter").innerHTML += char;
+                }
+                
+                i++;
+                
+                // Keep scrolling down smoothly as it types so she can read it easily
+                const secretBox = document.getElementById('secret-letter');
+                secretBox.scrollTop = secretBox.scrollHeight;
+                
+                setTimeout(typeWriter, speed);
+            } else {
+                // Fade in the poetry section
+                const poetrySection = document.getElementById("poetry-section");
+                poetrySection.style.display = "block";
+                
+                let opacity = 0;
+                const fadeIn = setInterval(() => {
+                    if(opacity >= 1) clearInterval(fadeIn);
+                    poetrySection.style.opacity = opacity;
+                    opacity += 0.05;
+                    
+                    // Final scroll to the bottom to reveal the poetry
+                    const secretBox = document.getElementById('secret-letter');
+                    secretBox.scrollTop = secretBox.scrollHeight;
+                }, 50);
+            }
+        }
+
+        function startParticles() {
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 8 + 4;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = Math.random() * 3 + 3 + 's';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 6000);
+            }, 250);
+        }
+    </script>
+</body>
+</html>
